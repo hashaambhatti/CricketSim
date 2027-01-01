@@ -1,0 +1,12 @@
+cricket-rl/venv/
+cricket-rl/godot_rl_agents_plugin/
+cricket-rl/checkpoints/
+cricket-rl/tb_logs/
+cricket-godot/.godot/
+__pycache__/
+*.bak
+
+venv/
+cricket-rl/godot_rl_agents_plugin/
+cricket-rl/checkpoints/
+__pycache__/

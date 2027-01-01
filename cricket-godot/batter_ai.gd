@@ -72,9 +72,9 @@ const BOWLER_RELEASE_X := 0.35     # Left-arm over the wicket (bowler root x=0.5
 const BOWLER_RELEASE_Z := 8.85
 const BATTER_CREASE_Z := -8.84
 const SWEET_SPOT_OFFSET := Vector3(-0.42, 0.62, 0.25) # Centered cleanly on middle/off batting line (~0.02, 0.62, -8.59)
-const MAX_HIT_REACH := 1.15
+const MAX_HIT_REACH := 0.4
 const SWING_WINDOW_START := 0.025
-const SWING_WINDOW_END := 0.205
+const SWING_WINDOW_END := 0.055
 const SWING_TOTAL_DURATION := 0.44
 const HIT_FLIGHT_TIMEOUT_STEPS := 160
 const PREVIEW_PAUSE_SEC := 0.85

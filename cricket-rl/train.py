@@ -5,7 +5,7 @@ from godot_rl.wrappers.stable_baselines_wrapper import StableBaselinesGodotEnv
 from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import CheckpointCallback
 from stable_baselines3.common.vec_env import VecMonitor
-
+from one_decision import OneDecisionPerBall
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train Phase 1 Cricket RL Batter (PPO)")
@@ -44,7 +44,7 @@ def main() -> None:
         action_repeat=args.action_repeat,
         port=args.port,
     )
-    env = VecMonitor(env)
+    env = VecMonitor(OneDecisionPerBall(env))
     model = None
 
     checkpoint_cb = CheckpointCallback(
@@ -63,8 +63,8 @@ def main() -> None:
                 env,
                 verbose=1,
                 device=device,
-                n_steps=1024,
-                batch_size=128,
+                n_steps=256,
+                batch_size=64,
                 learning_rate=3e-4,
                 ent_coef=0.02,
                 tensorboard_log=str(log_dir),

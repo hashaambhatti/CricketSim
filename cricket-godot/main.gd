@@ -321,7 +321,7 @@ func _setup_sync() -> void:
 	if "action_repeat" in sync:
 		sync.set("action_repeat", 1)
 	if "speed_up" in sync:
-		sync.set("speed_up", 1)
+		sync.set("speed_up", 8)
 	add_child(sync)
 
 
