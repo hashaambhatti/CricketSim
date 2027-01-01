@@ -340,7 +340,17 @@ func _apply_bat_contact(dist_to_sweet: float) -> void:
 	ball_pos.y = maxf(ball_pos.y, 0.20)
 	_sync_ball_visual(ball_pos)
 
-	reward += 0.35 + 0.45 * timing_quality
+	var bat_x := batter_pos.x + SWEET_SPOT_OFFSET.x - swing_committed_angle * 0.15
+	var gap := ball_pos.x - bat_x
+
+	if absf(gap) <= 0.12:
+		reward += 0.35 + 0.45 * timing_quality  # middled
+	elif ball_pos.y > 1.1:
+		ball_vel = Vector3(signf(gap) * 0.3, 0.8, -0.5) * randf_range(5.0, 9.0)  # glove
+		reward += 0.27
+	else:
+		ball_vel = Vector3(signf(gap) * 0.6, 0.25, -0.76) * randf_range(12.0, 22.0)  # edge
+		reward += 0.3
 
 
 func _process_hit_flight_phase() -> void:

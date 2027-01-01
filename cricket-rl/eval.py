@@ -9,8 +9,9 @@ BALLS = 500
 
 class Stats(VecEnvWrapper):
     def clear(self):
-        self.balls = self.contacts = self.bowled = self.runs = 0
-        self.hit = False
+        self.balls = self.bowled = self.runs = 0
+        self.middled = self.edged = self.glove = 0
+        self.touch = 0.0  # reward given when bat met ball
 
     def reset(self):
         return self.venv.reset()
@@ -25,12 +26,17 @@ class Stats(VecEnvWrapper):
             self.balls += 1
             if r <= -3.0:
                 self.bowled += 1
-            elif self.hit:
-                self.contacts += 1
+            elif self.touch:
                 self.runs += round(r)
-            self.hit = False
+                if self.touch > 0.45:
+                    self.middled += 1
+                elif self.touch < 0.285:
+                    self.glove += 1
+                else:
+                    self.edged += 1
+            self.touch = 0.0
         elif r >= 0.25:
-            self.hit = True
+            self.touch = r
         return obs, rew, done, info
 
 
@@ -49,7 +55,10 @@ for name in ("trained", "random"):
         else:
             action = np.random.uniform(-1, 1, (1, 3)).astype(np.float32)
         obs = env.step(action)[0]
-    n = stats.balls
-    print(f"{name:8s} contact {100*stats.contacts/n:.1f}%  "
-          f"bowled {100*stats.bowled/n:.1f}%  strike rate {100*stats.runs/n:.1f}")
+    n = stats.balls / 100
+    contact = stats.middled + stats.edged + stats.glove
+    print(f"{name:8s} contact {contact/n:.1f}%  bowled {stats.bowled/n:.1f}%  "
+          f"strike rate {stats.runs/n:.1f}")
+    print(f"         middled {stats.middled/n:.1f}%  edged {stats.edged/n:.1f}%  "
+          f"glove {stats.glove/n:.1f}%")
 env.close()
