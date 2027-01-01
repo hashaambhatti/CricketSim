@@ -291,6 +291,7 @@ func _process_delivery_phase(delta: float) -> void:
 		swing_elapsed += delta
 		if swing_elapsed >= SWING_WINDOW_START and swing_elapsed <= SWING_WINDOW_END:
 			var sweet_spot := batter_pos + SWEET_SPOT_OFFSET
+			sweet_spot.y = clampf(ball_pos.y, 0.2, 1.8)
 			var dist_to_sweet := _segment_point_distance(prev_ball_pos, ball_pos, sweet_spot)
 			if dist_to_sweet <= MAX_HIT_REACH:
 				swing_active = false
