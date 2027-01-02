@@ -9,7 +9,7 @@ signal connection_mode_changed(mode_label: String)
 @export var ball: RigidBody3D
 @export var stumps_pos: Vector3 = Vector3(0.0, 0.36, -10.06)
 @export var batter_pos: Vector3 = Vector3(0.44, 0.0, -8.84)
-@export var max_episode_steps: int = 260
+@export var max_episode_steps: int = 900
 @export var boundary_radius: float = 55.0
 
 # Continuous actions received from Python (range [-1, 1])
@@ -76,7 +76,7 @@ const MAX_HIT_REACH := 0.4
 const SWING_WINDOW_START := 0.025
 const SWING_WINDOW_END := 0.055
 const SWING_TOTAL_DURATION := 0.44
-const HIT_FLIGHT_TIMEOUT_STEPS := 160
+const HIT_FLIGHT_TIMEOUT_STEPS := 600
 const PREVIEW_PAUSE_SEC := 0.85
 
 

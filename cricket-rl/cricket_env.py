@@ -23,7 +23,7 @@ SWEET_X, SWEET_Y, SWEET_Z = 0.44 - 0.42, 0.62, -8.84 + 0.25
 MAX_HIT_REACH = 0.4
 SWING_START, SWING_END = 0.025, 0.055
 MIN_TICK, MAX_TICK = 15, 45
-MAX_STEPS, HIT_TIMEOUT = 260, 160
+MAX_STEPS, HIT_TIMEOUT = 900, 600
 BOUNDARY = 55.0
 # Catchers behind the batter: (x, z). Negative x is the off side.
 FIELDERS = {"keeper": (0.0, -16.0), "slip 1": (-2.0, -16.0),
